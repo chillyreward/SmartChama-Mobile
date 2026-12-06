@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { View, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { Button, Panel, T } from '../ui';
@@ -14,9 +13,11 @@ export function WaitingForApproval({ groupName, note }: { groupName?: string | n
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.page }}>
       <View style={{ flex: 1, padding: 22, justifyContent: 'center' }}>
-        <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: colors.lavender, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="hourglass-outline" size={26} color={colors.lavenderInk} />
-        </View>
+        <Image
+          source={require('../../assets/art/app-pending.webp')}
+          accessibilityIgnoresInvertColors
+          style={{ width: 132, height: 132, borderRadius: 24 }}
+        />
         <T v="hero" style={{ marginTop: 20 }}>Waiting for approval</T>
         <T v="body" tone="ink2" style={{ marginTop: 10 }}>
           {note || `Your request to join ${groupName || 'the group'} is with its officials. The group opens for you as soon as one of them approves it.`}

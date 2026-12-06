@@ -1,38 +1,29 @@
 import React, { useRef, useState } from 'react';
-import { FlatList, StatusBar, useWindowDimensions, View, type ViewToken } from 'react-native';
+import { FlatList, Image, StatusBar, useWindowDimensions, View, type ViewToken } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme } from '../contexts/ThemeContext';
-import { Button, Ring, T, type Seat, Logo } from '../ui';
+import { Button, T, Logo } from '../ui';
 
 const SLIDES = [
   {
     id: 'book',
+    art: require('../../assets/art/app-welcome-save.webp'),
     title: "Your group's book, open to everyone",
     body: 'Every contribution shows who paid, when, and the M-Pesa reference. Nobody has to ask the treasurer for the numbers.',
   },
   {
     id: 'pay',
+    art: require('../../assets/art/app-welcome-see.webp'),
     title: 'Pay with M-Pesa in two taps',
     body: 'Approve the prompt on your phone with your PIN. The group record updates once Safaricom confirms it.',
   },
   {
     id: 'turns',
+    art: require('../../assets/art/app-welcome-grow.webp'),
     title: 'Merry-go-round and welfare, written down',
     body: 'See the order, your turn and what is in the welfare fund, and ask for support when you need it.',
   },
-];
-
-// An example ring for the welcome screen, labelled as an example
-const EXAMPLE: Seat[] = [
-  { initials: 'WK', state: 'received' },
-  { initials: 'KC', state: 'received' },
-  { initials: 'NK', state: 'current' },
-  { initials: 'BW', state: 'upcoming' },
-  { initials: 'AO', state: 'me' },
-  { initials: 'JO', state: 'upcoming' },
-  { initials: 'PM', state: 'upcoming' },
-  { initials: 'GW', state: 'upcoming' },
 ];
 
 export const WelcomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
@@ -63,11 +54,12 @@ export const WelcomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => 
         </View>
 
         <View style={{ alignItems: 'center', marginTop: 24 }}>
-          <Ring size={ring} seats={EXAMPLE} label="An example group of eight members">
-            <T v="caption" tone="onForest3">An example group</T>
-            <T v="display" tone="mint" style={{ marginTop: 2 }}>KSh 56,000</T>
-            <T v="caption" tone="onForest2">round 3 of 8</T>
-          </Ring>
+          <Image
+            source={SLIDES[index].art}
+            accessibilityIgnoresInvertColors
+            style={{ width: ring, height: ring, borderRadius: 28 }}
+            resizeMode="cover"
+          />
         </View>
 
         <FlatList
